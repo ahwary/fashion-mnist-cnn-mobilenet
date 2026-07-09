@@ -1,0 +1,216 @@
+2026-06-23 06:05:53.027734: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-23 06:05:54.463609: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-23 06:05:57,649 - INFO - Starting Fashion MNIST data loading...
+2026-06-23 06:05:57,650 - INFO - Loading Fashion MNIST from cache...
+2026-06-23 06:05:57,950 - INFO - Dataset loaded from cache successfully.
+2026-06-23 06:05:57,950 - INFO - Training data shape: (60000, 28, 28), Labels shape: (60000,)
+2026-06-23 06:05:57,950 - INFO - Testing data shape: (10000, 28, 28), Labels shape: (10000,)
+2026-06-23 06:05:58,040 - INFO - After splitting - Training: (48000, 28, 28), Validation: (12000, 28, 28)
+2026-06-23 06:05:58,040 - INFO - Fashion MNIST dataset loading process completed.
+2026-06-23 06:05:58,040 - INFO - === Preparing Data ===
+2026-06-23 06:05:58,040 - INFO - Data reshaped for CNN input: (48000, 28, 28, 1)
+2026-06-23 06:05:58,040 - INFO -
+============================================================
+2026-06-23 06:33:00,141 - INFO - TASK 2: Fine-Tune MobileNetV2 — Binary (Footwear vs Non-Footwear)
+2026-06-23 06:33:00,141 - INFO - ============================================================
+2026-06-23 06:33:00,142 - INFO - Binary labels created — Footwear: Sandal, Sneaker, Ankle boot
+2026-06-23 06:33:00,143 - INFO -   Train  → Non-Footwear: 33,573 | Footwear: 14,427
+2026-06-23 06:33:00,143 - INFO -   Val    → Non-Footwear: 8,427 | Footwear: 3,573
+2026-06-23 06:33:00,143 - INFO -   Test   → Non-Footwear: 7,000 | Footwear: 3,000
+C:\Users\youss\PycharmProjects\CNN-Project\utils\finetune_model.py:15: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = MobileNetV2(input_shape=(32, 32, 3), include_top=False, weights='imagenet')
+Model: "mobilenetv2_binary"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ input_layer_2 (InputLayer)      │ (None, 28, 28, 1)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ resizing_1 (Resizing)           │ (None, 32, 32, 1)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ lambda_1 (Lambda)               │ (None, 32, 32, 3)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ rescaling_1 (Rescaling)         │ (None, 32, 32, 3)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ mobilenetv2_1.00_224            │ (None, 1, 1, 1280)     │     2,257,984 │
+│ (Functional)                    │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d_1      │ (None, 1280)           │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_2 (Dropout)             │ (None, 1280)           │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 128)            │       163,968 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 128)            │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_3 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_3 (Dense)                 │ (None, 1)              │           129 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 2,422,593 (9.24 MB)
+ Trainable params: 164,353 (642.00 KB)
+ Non-trainable params: 2,258,240 (8.61 MB)
+2026-06-23 06:33:00,748 - INFO - === Fine-tune Phase 1: Training head only (base frozen) ===
+2026-06-23 06:33:00,748 - INFO - Created data augmentation generator with parameters:
+2026-06-23 06:33:00,748 - INFO -   - Rotation range: 10 degrees
+2026-06-23 06:33:00,748 - INFO -   - Width shift range: 0.1
+2026-06-23 06:33:00,748 - INFO -   - Height shift range: 0.1
+2026-06-23 06:33:00,748 - INFO -   - Zoom range: 0.1
+2026-06-23 06:33:00,748 - INFO -   - Horizontal flip: True
+2026-06-23 06:33:00,748 - INFO -   - Shear range: 0.1
+C:\Users\youss\PycharmProjects\CNN-Project\.venv\Lib\site-packages\keras\src\trainers\data_adapters\py_dataset_adapter.py:121: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+Epoch 1/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8395 - loss: 0.4251
+Epoch 1: val_binary_accuracy improved from -inf to 0.88617, saving model to ./models/finetune_bin_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 37s 44ms/step - binary_accuracy: 0.8395 - loss: 0.4250 - val_binary_accuracy: 0.8862 - val_loss: 0.3165 - learning_rate: 0.0010
+Epoch 2/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8742 - loss: 0.3503
+Epoch 2: val_binary_accuracy improved from 0.88617 to 0.89083, saving model to ./models/finetune_bin_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 32s 42ms/step - binary_accuracy: 0.8742 - loss: 0.3503 - val_binary_accuracy: 0.8908 - val_loss: 0.3044 - learning_rate: 0.0010
+Epoch 3/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8767 - loss: 0.3391
+Epoch 3: val_binary_accuracy did not improve from 0.89083
+750/750 ━━━━━━━━━━━━━━━━━━━━ 31s 41ms/step - binary_accuracy: 0.8767 - loss: 0.3391 - val_binary_accuracy: 0.8904 - val_loss: 0.3039 - learning_rate: 0.0010
+Epoch 4/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8796 - loss: 0.3358
+Epoch 4: val_binary_accuracy did not improve from 0.89083
+750/750 ━━━━━━━━━━━━━━━━━━━━ 31s 41ms/step - binary_accuracy: 0.8796 - loss: 0.3358 - val_binary_accuracy: 0.8908 - val_loss: 0.3041 - learning_rate: 0.0010
+Epoch 5/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8813 - loss: 0.3306
+Epoch 5: val_binary_accuracy improved from 0.89083 to 0.89258, saving model to ./models/finetune_bin_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 32s 42ms/step - binary_accuracy: 0.8813 - loss: 0.3306 - val_binary_accuracy: 0.8926 - val_loss: 0.2985 - learning_rate: 0.0010
+Epoch 6/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8787 - loss: 0.3347
+Epoch 6: val_binary_accuracy did not improve from 0.89258
+750/750 ━━━━━━━━━━━━━━━━━━━━ 32s 43ms/step - binary_accuracy: 0.8787 - loss: 0.3346 - val_binary_accuracy: 0.8891 - val_loss: 0.3099 - learning_rate: 0.0010
+Epoch 7/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 35ms/step - binary_accuracy: 0.8823 - loss: 0.3296
+Epoch 7: val_binary_accuracy did not improve from 0.89258
+750/750 ━━━━━━━━━━━━━━━━━━━━ 34s 45ms/step - binary_accuracy: 0.8823 - loss: 0.3296 - val_binary_accuracy: 0.8923 - val_loss: 0.2990 - learning_rate: 0.0010
+Epoch 8/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8808 - loss: 0.3299
+Epoch 8: val_binary_accuracy improved from 0.89258 to 0.89333, saving model to ./models/finetune_bin_phase1_best.keras
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.00020000000949949026.
+750/750 ━━━━━━━━━━━━━━━━━━━━ 31s 42ms/step - binary_accuracy: 0.8808 - loss: 0.3299 - val_binary_accuracy: 0.8933 - val_loss: 0.2984 - learning_rate: 0.0010
+Epoch 9/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8840 - loss: 0.3216
+Epoch 9: val_binary_accuracy did not improve from 0.89333
+750/750 ━━━━━━━━━━━━━━━━━━━━ 32s 42ms/step - binary_accuracy: 0.8840 - loss: 0.3217 - val_binary_accuracy: 0.8924 - val_loss: 0.2953 - learning_rate: 2.0000e-04
+Epoch 10/10
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 32ms/step - binary_accuracy: 0.8826 - loss: 0.3224
+Epoch 10: val_binary_accuracy did not improve from 0.89333
+750/750 ━━━━━━━━━━━━━━━━━━━━ 31s 42ms/step - binary_accuracy: 0.8826 - loss: 0.3224 - val_binary_accuracy: 0.8923 - val_loss: 0.2958 - learning_rate: 2.0000e-04
+2026-06-23 06:38:24,605 - INFO - Phase 1 complete. Best weights loaded.
+2026-06-23 06:38:24,606 - INFO - === Fine-tune Phase 2: Unfreezing last 20 base layers (lr=1e-5) ===
+2026-06-23 06:38:24,608 - INFO - Trainable base layers: 20 / 154
+2026-06-23 06:38:24,630 - INFO - Created data augmentation generator with parameters:
+2026-06-23 06:38:24,630 - INFO -   - Rotation range: 10 degrees
+2026-06-23 06:38:24,630 - INFO -   - Width shift range: 0.1
+2026-06-23 06:38:24,630 - INFO -   - Height shift range: 0.1
+2026-06-23 06:38:24,630 - INFO -   - Zoom range: 0.1
+2026-06-23 06:38:24,631 - INFO -   - Horizontal flip: True
+2026-06-23 06:38:24,631 - INFO -   - Shear range: 0.1
+Epoch 1/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 75ms/step - binary_accuracy: 0.8599 - loss: 0.3493
+Epoch 1: val_binary_accuracy improved from -inf to 0.32083, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 71s 87ms/step - binary_accuracy: 0.8600 - loss: 0.3491 - val_binary_accuracy: 0.3208 - val_loss: 0.7207 - learning_rate: 1.0000e-05
+Epoch 2/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 75ms/step - binary_accuracy: 0.9623 - loss: 0.1202
+Epoch 2: val_binary_accuracy improved from 0.32083 to 0.66717, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 85ms/step - binary_accuracy: 0.9623 - loss: 0.1202 - val_binary_accuracy: 0.6672 - val_loss: 0.5825 - learning_rate: 1.0000e-05
+Epoch 3/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 74ms/step - binary_accuracy: 0.9749 - loss: 0.0845
+Epoch 3: val_binary_accuracy improved from 0.66717 to 0.98283, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 63s 85ms/step - binary_accuracy: 0.9749 - loss: 0.0845 - val_binary_accuracy: 0.9828 - val_loss: 0.3088 - learning_rate: 1.0000e-05
+Epoch 4/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 74ms/step - binary_accuracy: 0.9836 - loss: 0.0610
+Epoch 4: val_binary_accuracy improved from 0.98283 to 0.98592, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 85ms/step - binary_accuracy: 0.9836 - loss: 0.0609 - val_binary_accuracy: 0.9859 - val_loss: 0.1463 - learning_rate: 1.0000e-05
+Epoch 5/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 75ms/step - binary_accuracy: 0.9852 - loss: 0.0518
+Epoch 5: val_binary_accuracy improved from 0.98592 to 0.98708, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 85ms/step - binary_accuracy: 0.9852 - loss: 0.0518 - val_binary_accuracy: 0.9871 - val_loss: 0.0775 - learning_rate: 1.0000e-05
+Epoch 6/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 75ms/step - binary_accuracy: 0.9878 - loss: 0.0427
+Epoch 6: val_binary_accuracy improved from 0.98708 to 0.98950, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 85ms/step - binary_accuracy: 0.9878 - loss: 0.0427 - val_binary_accuracy: 0.9895 - val_loss: 0.0442 - learning_rate: 1.0000e-05
+Epoch 7/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 74ms/step - binary_accuracy: 0.9883 - loss: 0.0409
+Epoch 7: val_binary_accuracy improved from 0.98950 to 0.98992, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 63s 84ms/step - binary_accuracy: 0.9883 - loss: 0.0409 - val_binary_accuracy: 0.9899 - val_loss: 0.0357 - learning_rate: 1.0000e-05
+Epoch 8/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 75ms/step - binary_accuracy: 0.9906 - loss: 0.0349
+Epoch 8: val_binary_accuracy improved from 0.98992 to 0.99225, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 85ms/step - binary_accuracy: 0.9906 - loss: 0.0349 - val_binary_accuracy: 0.9923 - val_loss: 0.0249 - learning_rate: 1.0000e-05
+Epoch 9/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9903 - loss: 0.0323
+Epoch 9: val_binary_accuracy improved from 0.99225 to 0.99258, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 65s 86ms/step - binary_accuracy: 0.9903 - loss: 0.0323 - val_binary_accuracy: 0.9926 - val_loss: 0.0208 - learning_rate: 1.0000e-05
+Epoch 10/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9913 - loss: 0.0295
+Epoch 10: val_binary_accuracy improved from 0.99258 to 0.99300, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 65s 87ms/step - binary_accuracy: 0.9913 - loss: 0.0295 - val_binary_accuracy: 0.9930 - val_loss: 0.0197 - learning_rate: 1.0000e-05
+Epoch 11/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9922 - loss: 0.0269
+Epoch 11: val_binary_accuracy improved from 0.99300 to 0.99308, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 65s 87ms/step - binary_accuracy: 0.9922 - loss: 0.0269 - val_binary_accuracy: 0.9931 - val_loss: 0.0184 - learning_rate: 1.0000e-05
+Epoch 12/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9922 - loss: 0.0252
+Epoch 12: val_binary_accuracy did not improve from 0.99308
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 86ms/step - binary_accuracy: 0.9922 - loss: 0.0252 - val_binary_accuracy: 0.9919 - val_loss: 0.0207 - learning_rate: 1.0000e-05
+Epoch 13/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9918 - loss: 0.0248
+Epoch 13: val_binary_accuracy improved from 0.99308 to 0.99417, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 86ms/step - binary_accuracy: 0.9918 - loss: 0.0248 - val_binary_accuracy: 0.9942 - val_loss: 0.0153 - learning_rate: 1.0000e-05
+Epoch 14/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9942 - loss: 0.0220
+Epoch 14: val_binary_accuracy improved from 0.99417 to 0.99517, saving model to ./models/finetune_bin_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 65s 86ms/step - binary_accuracy: 0.9942 - loss: 0.0220 - val_binary_accuracy: 0.9952 - val_loss: 0.0136 - learning_rate: 1.0000e-05
+Epoch 15/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9930 - loss: 0.0216
+Epoch 15: val_binary_accuracy did not improve from 0.99517
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 86ms/step - binary_accuracy: 0.9930 - loss: 0.0216 - val_binary_accuracy: 0.9937 - val_loss: 0.0159 - learning_rate: 1.0000e-05
+Epoch 16/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9939 - loss: 0.0182
+Epoch 16: val_binary_accuracy did not improve from 0.99517
+750/750 ━━━━━━━━━━━━━━━━━━━━ 65s 86ms/step - binary_accuracy: 0.9939 - loss: 0.0182 - val_binary_accuracy: 0.9927 - val_loss: 0.0191 - learning_rate: 1.0000e-05
+Epoch 17/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 75ms/step - binary_accuracy: 0.9937 - loss: 0.0202
+Epoch 17: val_binary_accuracy did not improve from 0.99517
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 1.9999999494757505e-06.
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 85ms/step - binary_accuracy: 0.9937 - loss: 0.0202 - val_binary_accuracy: 0.9928 - val_loss: 0.0183 - learning_rate: 1.0000e-05
+Epoch 18/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 75ms/step - binary_accuracy: 0.9944 - loss: 0.0182
+Epoch 18: val_binary_accuracy did not improve from 0.99517
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 85ms/step - binary_accuracy: 0.9944 - loss: 0.0182 - val_binary_accuracy: 0.9937 - val_loss: 0.0169 - learning_rate: 2.0000e-06
+Epoch 19/20
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 76ms/step - binary_accuracy: 0.9944 - loss: 0.0200
+Epoch 19: val_binary_accuracy did not improve from 0.99517
+750/750 ━━━━━━━━━━━━━━━━━━━━ 64s 86ms/step - binary_accuracy: 0.9944 - loss: 0.0200 - val_binary_accuracy: 0.9933 - val_loss: 0.0171 - learning_rate: 2.0000e-06
+Epoch 19: early stopping
+2026-06-23 06:58:51,577 - INFO - Phase 2 fine-tuning complete. Best weights loaded.
+2026-06-23 06:58:51,577 - INFO - Binary fine-tune total time: 0h 25m 50.83s
+2026-06-23 06:58:51,577 - INFO - === Evaluating Fine-Tuned Binary Model ===
+313/313 - 8s - 24ms/step - binary_accuracy: 0.9961 - loss: 0.0104
+2026-06-23 06:58:59,134 - INFO - Binary Test accuracy: 0.9961
+313/313 ━━━━━━━━━━━━━━━━━━━━ 8s 23ms/step
+2026-06-23 06:59:07,732 - INFO - Binary Classification Report:
+              precision    recall  f1-score   support
+
+Non-Footwear       1.00      1.00      1.00      7000
+    Footwear       1.00      0.99      0.99      3000
+
+    accuracy                           1.00     10000
+   macro avg       1.00      0.99      1.00     10000
+weighted avg       1.00      1.00      1.00     10000
+
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 49ms/step
+2026-06-23 06:59:08,928 - INFO - Complete model saved in Keras format at: ./models/finetune_mobilenetv2_binary_20260623_065908.keras
+2026-06-23 06:59:09,232 - INFO - Model weights saved at: ./models/finetune_mobilenetv2_binary_20260623_065908.weights.h5
+2026-06-23 06:59:09,609 - INFO - Latest model saved at: ./models/finetune_mobilenetv2_binary_latest.keras
+2026-06-23 06:59:09,609 - INFO -
+Model 2 (MobileNetV2 Fine-Tuning) — ALL TASKS COMPLETE ✓

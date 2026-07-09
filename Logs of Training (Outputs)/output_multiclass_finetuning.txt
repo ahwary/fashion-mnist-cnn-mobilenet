@@ -1,0 +1,365 @@
+2026-06-23 17:31:15.672968: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-23 17:31:19.180110: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-23 17:31:24,949 - INFO - Loading Fashion MNIST data...
+2026-06-23 17:31:24,949 - INFO - Loading Fashion MNIST from cache...
+2026-06-23 17:31:25,231 - INFO - Dataset loaded from cache successfully.
+2026-06-23 17:31:25,231 - INFO - Training data shape: (60000, 28, 28), Labels shape: (60000,)
+2026-06-23 17:31:25,231 - INFO - Testing data shape: (10000, 28, 28), Labels shape: (10000,)
+2026-06-23 17:31:25,323 - INFO - After splitting - Training: (48000, 28, 28), Validation: (12000, 28, 28)
+2026-06-23 17:31:25,323 - INFO - Fashion MNIST dataset loading process completed.
+2026-06-23 17:31:25,323 - INFO - Data reshaped for CNN input: (48000, 28, 28, 1)
+2026-06-23 17:31:25,323 - INFO -
+============================================================
+2026-06-23 17:31:25,323 - INFO - Fine-Tune MobileNetV2 — Multi-Class RETRAIN (extended)
+2026-06-23 17:31:25,323 - INFO - ============================================================
+2026-06-23 17:31:26,324 - WARNING - From C:\Users\youss\PycharmProjects\CNN-Project\.venv\Lib\site-packages\keras\src\backend\tensorflow\core.py:219: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+C:\Users\youss\PycharmProjects\CNN-Project\utils\finetune_model.py:15: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base = MobileNetV2(input_shape=(32, 32, 3), include_top=False, weights='imagenet')
+2026-06-23 17:31:26.389201: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Model: "mobilenetv2_multiclass"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ input_layer (InputLayer)        │ (None, 28, 28, 1)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ resizing (Resizing)             │ (None, 32, 32, 1)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ lambda (Lambda)                 │ (None, 32, 32, 3)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ rescaling (Rescaling)           │ (None, 32, 32, 3)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ mobilenetv2_1.00_224            │ (None, 1, 1, 1280)     │     2,257,984 │
+│ (Functional)                    │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 1280)           │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 1280)           │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 128)            │       163,968 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 128)            │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 10)             │         1,290 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 2,423,754 (9.25 MB)
+ Trainable params: 165,514 (646.54 KB)
+ Non-trainable params: 2,258,240 (8.61 MB)
+2026-06-23 17:31:27,436 - INFO - === Fine-tune Phase 1: Training head only (base frozen) ===
+2026-06-23 17:31:27,436 - INFO - Created data augmentation generator with parameters:
+2026-06-23 17:31:27,436 - INFO -   - Rotation range: 10 degrees
+2026-06-23 17:31:27,436 - INFO -   - Width shift range: 0.1
+2026-06-23 17:31:27,436 - INFO -   - Height shift range: 0.1
+2026-06-23 17:31:27,437 - INFO -   - Zoom range: 0.1
+2026-06-23 17:31:27,437 - INFO -   - Horizontal flip: True
+2026-06-23 17:31:27,437 - INFO -   - Shear range: 0.1
+C:\Users\youss\PycharmProjects\CNN-Project\.venv\Lib\site-packages\keras\src\trainers\data_adapters\py_dataset_adapter.py:121: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+Epoch 1/15
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 31ms/step - loss: 1.9758 - sparse_categorical_accuracy: 0.2848
+Epoch 1: val_sparse_categorical_accuracy improved from -inf to 0.41375, saving model to ./models/retrain_mc_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 36s 42ms/step - loss: 1.9756 - sparse_categorical_accuracy: 0.2848 - val_loss: 1.6183 - val_sparse_categorical_accuracy: 0.4137 - learning_rate: 0.0010
+Epoch 2/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 30ms/step - loss: 1.7463 - sparse_categorical_accuracy: 0.3431
+Epoch 2: val_sparse_categorical_accuracy improved from 0.41375 to 0.42400, saving model to ./models/retrain_mc_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 30s 40ms/step - loss: 1.7462 - sparse_categorical_accuracy: 0.3431 - val_loss: 1.5784 - val_sparse_categorical_accuracy: 0.4240 - learning_rate: 0.0010
+Epoch 3/15
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 34ms/step - loss: 1.7318 - sparse_categorical_accuracy: 0.3407
+Epoch 3: val_sparse_categorical_accuracy did not improve from 0.42400
+750/750 ━━━━━━━━━━━━━━━━━━━━ 33s 45ms/step - loss: 1.7318 - sparse_categorical_accuracy: 0.3407 - val_loss: 1.5838 - val_sparse_categorical_accuracy: 0.4232 - learning_rate: 0.0010
+Epoch 4/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 35ms/step - loss: 1.7079 - sparse_categorical_accuracy: 0.3522
+Epoch 4: val_sparse_categorical_accuracy improved from 0.42400 to 0.43025, saving model to ./models/retrain_mc_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 34s 46ms/step - loss: 1.7079 - sparse_categorical_accuracy: 0.3522 - val_loss: 1.5696 - val_sparse_categorical_accuracy: 0.4302 - learning_rate: 0.0010
+Epoch 5/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 37ms/step - loss: 1.6942 - sparse_categorical_accuracy: 0.3568
+Epoch 5: val_sparse_categorical_accuracy improved from 0.43025 to 0.43067, saving model to ./models/retrain_mc_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 36s 48ms/step - loss: 1.6942 - sparse_categorical_accuracy: 0.3568 - val_loss: 1.5589 - val_sparse_categorical_accuracy: 0.4307 - learning_rate: 0.0010
+Epoch 6/15
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 35ms/step - loss: 1.6909 - sparse_categorical_accuracy: 0.3614
+Epoch 6: val_sparse_categorical_accuracy did not improve from 0.43067
+750/750 ━━━━━━━━━━━━━━━━━━━━ 34s 46ms/step - loss: 1.6908 - sparse_categorical_accuracy: 0.3614 - val_loss: 1.5500 - val_sparse_categorical_accuracy: 0.4293 - learning_rate: 0.0010
+Epoch 7/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 35ms/step - loss: 1.6793 - sparse_categorical_accuracy: 0.3619
+Epoch 7: val_sparse_categorical_accuracy did not improve from 0.43067
+750/750 ━━━━━━━━━━━━━━━━━━━━ 34s 45ms/step - loss: 1.6794 - sparse_categorical_accuracy: 0.3619 - val_loss: 1.5585 - val_sparse_categorical_accuracy: 0.4006 - learning_rate: 0.0010
+Epoch 8/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 35ms/step - loss: 1.6708 - sparse_categorical_accuracy: 0.3675
+Epoch 8: val_sparse_categorical_accuracy improved from 0.43067 to 0.43350, saving model to ./models/retrain_mc_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 34s 46ms/step - loss: 1.6708 - sparse_categorical_accuracy: 0.3675 - val_loss: 1.5451 - val_sparse_categorical_accuracy: 0.4335 - learning_rate: 0.0010
+Epoch 9/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 36ms/step - loss: 1.6836 - sparse_categorical_accuracy: 0.3619
+Epoch 9: val_sparse_categorical_accuracy improved from 0.43350 to 0.43375, saving model to ./models/retrain_mc_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 36s 48ms/step - loss: 1.6836 - sparse_categorical_accuracy: 0.3619 - val_loss: 1.5457 - val_sparse_categorical_accuracy: 0.4338 - learning_rate: 0.0010
+Epoch 10/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 49ms/step - loss: 1.6730 - sparse_categorical_accuracy: 0.3647
+Epoch 10: val_sparse_categorical_accuracy did not improve from 0.43375
+750/750 ━━━━━━━━━━━━━━━━━━━━ 46s 61ms/step - loss: 1.6730 - sparse_categorical_accuracy: 0.3647 - val_loss: 1.5511 - val_sparse_categorical_accuracy: 0.4153 - learning_rate: 0.0010
+Epoch 11/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 46ms/step - loss: 1.6713 - sparse_categorical_accuracy: 0.3648
+Epoch 11: val_sparse_categorical_accuracy improved from 0.43375 to 0.43500, saving model to ./models/retrain_mc_phase1_best.keras
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.00020000000949949026.
+750/750 ━━━━━━━━━━━━━━━━━━━━ 45s 60ms/step - loss: 1.6713 - sparse_categorical_accuracy: 0.3648 - val_loss: 1.5453 - val_sparse_categorical_accuracy: 0.4350 - learning_rate: 0.0010
+Epoch 12/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 43ms/step - loss: 1.6692 - sparse_categorical_accuracy: 0.3701
+Epoch 12: val_sparse_categorical_accuracy improved from 0.43500 to 0.43908, saving model to ./models/retrain_mc_phase1_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 43s 57ms/step - loss: 1.6692 - sparse_categorical_accuracy: 0.3701 - val_loss: 1.5352 - val_sparse_categorical_accuracy: 0.4391 - learning_rate: 2.0000e-04
+Epoch 13/15
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 43ms/step - loss: 1.6546 - sparse_categorical_accuracy: 0.3727
+Epoch 13: val_sparse_categorical_accuracy did not improve from 0.43908
+750/750 ━━━━━━━━━━━━━━━━━━━━ 41s 54ms/step - loss: 1.6546 - sparse_categorical_accuracy: 0.3727 - val_loss: 1.5335 - val_sparse_categorical_accuracy: 0.4390 - learning_rate: 2.0000e-04
+Epoch 14/15
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 36ms/step - loss: 1.6584 - sparse_categorical_accuracy: 0.3730
+Epoch 14: val_sparse_categorical_accuracy did not improve from 0.43908
+750/750 ━━━━━━━━━━━━━━━━━━━━ 34s 45ms/step - loss: 1.6584 - sparse_categorical_accuracy: 0.3730 - val_loss: 1.5309 - val_sparse_categorical_accuracy: 0.4387 - learning_rate: 2.0000e-04
+Epoch 15/15
+749/750 ━━━━━━━━━━━━━━━━━━━━ 0s 31ms/step - loss: 1.6431 - sparse_categorical_accuracy: 0.3792
+Epoch 15: val_sparse_categorical_accuracy did not improve from 0.43908
+750/750 ━━━━━━━━━━━━━━━━━━━━ 31s 41ms/step - loss: 1.6431 - sparse_categorical_accuracy: 0.3792 - val_loss: 1.5335 - val_sparse_categorical_accuracy: 0.4386 - learning_rate: 2.0000e-04
+2026-06-23 17:40:35,782 - INFO - Phase 1 complete. Best weights loaded.
+2026-06-23 17:40:35,785 - INFO - Trainable base layers (Phase 2): 30 / 154
+2026-06-23 17:40:35,828 - INFO - Created data augmentation generator with parameters:
+2026-06-23 17:40:35,828 - INFO -   - Rotation range: 10 degrees
+2026-06-23 17:40:35,828 - INFO -   - Width shift range: 0.1
+2026-06-23 17:40:35,828 - INFO -   - Height shift range: 0.1
+2026-06-23 17:40:35,828 - INFO -   - Zoom range: 0.1
+2026-06-23 17:40:35,828 - INFO -   - Horizontal flip: True
+2026-06-23 17:40:35,828 - INFO -   - Shear range: 0.1
+Epoch 1/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 99ms/step - loss: 2.0655 - sparse_categorical_accuracy: 0.2922
+Epoch 1: val_sparse_categorical_accuracy improved from -inf to 0.21108, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 91s 111ms/step - loss: 2.0651 - sparse_categorical_accuracy: 0.2923 - val_loss: 2.2582 - val_sparse_categorical_accuracy: 0.2111 - learning_rate: 1.0000e-05
+Epoch 2/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 103ms/step - loss: 1.3371 - sparse_categorical_accuracy: 0.5116
+Epoch 2: val_sparse_categorical_accuracy improved from 0.21108 to 0.26067, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 86s 115ms/step - loss: 1.3370 - sparse_categorical_accuracy: 0.5116 - val_loss: 2.1106 - val_sparse_categorical_accuracy: 0.2607 - learning_rate: 1.0000e-05
+Epoch 3/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 107ms/step - loss: 1.1116 - sparse_categorical_accuracy: 0.6038
+Epoch 3: val_sparse_categorical_accuracy improved from 0.26067 to 0.45417, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 89s 118ms/step - loss: 1.1115 - sparse_categorical_accuracy: 0.6038 - val_loss: 1.7273 - val_sparse_categorical_accuracy: 0.4542 - learning_rate: 1.0000e-05
+Epoch 4/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 96ms/step - loss: 0.9757 - sparse_categorical_accuracy: 0.6569
+Epoch 4: val_sparse_categorical_accuracy improved from 0.45417 to 0.63483, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 80s 107ms/step - loss: 0.9757 - sparse_categorical_accuracy: 0.6569 - val_loss: 1.3558 - val_sparse_categorical_accuracy: 0.6348 - learning_rate: 1.0000e-05
+Epoch 5/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 98ms/step - loss: 0.8803 - sparse_categorical_accuracy: 0.6961
+Epoch 5: val_sparse_categorical_accuracy improved from 0.63483 to 0.73283, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 83s 110ms/step - loss: 0.8803 - sparse_categorical_accuracy: 0.6961 - val_loss: 1.0013 - val_sparse_categorical_accuracy: 0.7328 - learning_rate: 1.0000e-05
+Epoch 6/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 102ms/step - loss: 0.8198 - sparse_categorical_accuracy: 0.7172
+Epoch 6: val_sparse_categorical_accuracy improved from 0.73283 to 0.76100, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 85s 113ms/step - loss: 0.8198 - sparse_categorical_accuracy: 0.7172 - val_loss: 0.7756 - val_sparse_categorical_accuracy: 0.7610 - learning_rate: 1.0000e-05
+Epoch 7/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 100ms/step - loss: 0.7732 - sparse_categorical_accuracy: 0.7341
+Epoch 7: val_sparse_categorical_accuracy improved from 0.76100 to 0.77717, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 84s 113ms/step - loss: 0.7732 - sparse_categorical_accuracy: 0.7341 - val_loss: 0.6679 - val_sparse_categorical_accuracy: 0.7772 - learning_rate: 1.0000e-05
+Epoch 8/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 106ms/step - loss: 0.7364 - sparse_categorical_accuracy: 0.7462
+Epoch 8: val_sparse_categorical_accuracy improved from 0.77717 to 0.78658, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 89s 119ms/step - loss: 0.7364 - sparse_categorical_accuracy: 0.7462 - val_loss: 0.6159 - val_sparse_categorical_accuracy: 0.7866 - learning_rate: 1.0000e-05
+Epoch 9/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 105ms/step - loss: 0.7068 - sparse_categorical_accuracy: 0.7541
+Epoch 9: val_sparse_categorical_accuracy improved from 0.78658 to 0.79233, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 87s 117ms/step - loss: 0.7068 - sparse_categorical_accuracy: 0.7541 - val_loss: 0.5903 - val_sparse_categorical_accuracy: 0.7923 - learning_rate: 1.0000e-05
+Epoch 10/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 96ms/step - loss: 0.6852 - sparse_categorical_accuracy: 0.7585
+Epoch 10: val_sparse_categorical_accuracy improved from 0.79233 to 0.79933, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 80s 107ms/step - loss: 0.6852 - sparse_categorical_accuracy: 0.7585 - val_loss: 0.5665 - val_sparse_categorical_accuracy: 0.7993 - learning_rate: 1.0000e-05
+Epoch 11/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 96ms/step - loss: 0.6563 - sparse_categorical_accuracy: 0.7703
+Epoch 11: val_sparse_categorical_accuracy improved from 0.79933 to 0.80433, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 82s 109ms/step - loss: 0.6563 - sparse_categorical_accuracy: 0.7703 - val_loss: 0.5524 - val_sparse_categorical_accuracy: 0.8043 - learning_rate: 1.0000e-05
+Epoch 12/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 99ms/step - loss: 0.6415 - sparse_categorical_accuracy: 0.7738
+Epoch 12: val_sparse_categorical_accuracy improved from 0.80433 to 0.80858, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 82s 109ms/step - loss: 0.6415 - sparse_categorical_accuracy: 0.7738 - val_loss: 0.5394 - val_sparse_categorical_accuracy: 0.8086 - learning_rate: 1.0000e-05
+Epoch 13/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 100ms/step - loss: 0.6301 - sparse_categorical_accuracy: 0.7789
+Epoch 13: val_sparse_categorical_accuracy improved from 0.80858 to 0.81067, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 83s 110ms/step - loss: 0.6301 - sparse_categorical_accuracy: 0.7790 - val_loss: 0.5323 - val_sparse_categorical_accuracy: 0.8107 - learning_rate: 1.0000e-05
+Epoch 14/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 104ms/step - loss: 0.6216 - sparse_categorical_accuracy: 0.7806
+Epoch 14: val_sparse_categorical_accuracy improved from 0.81067 to 0.81442, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 88s 117ms/step - loss: 0.6216 - sparse_categorical_accuracy: 0.7806 - val_loss: 0.5176 - val_sparse_categorical_accuracy: 0.8144 - learning_rate: 1.0000e-05
+Epoch 15/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 104ms/step - loss: 0.6049 - sparse_categorical_accuracy: 0.7876
+Epoch 15: val_sparse_categorical_accuracy improved from 0.81442 to 0.81592, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 87s 116ms/step - loss: 0.6049 - sparse_categorical_accuracy: 0.7876 - val_loss: 0.5097 - val_sparse_categorical_accuracy: 0.8159 - learning_rate: 1.0000e-05
+Epoch 16/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 103ms/step - loss: 0.5916 - sparse_categorical_accuracy: 0.7903
+Epoch 16: val_sparse_categorical_accuracy improved from 0.81592 to 0.81842, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 86s 114ms/step - loss: 0.5916 - sparse_categorical_accuracy: 0.7903 - val_loss: 0.5026 - val_sparse_categorical_accuracy: 0.8184 - learning_rate: 1.0000e-05
+Epoch 17/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 103ms/step - loss: 0.5826 - sparse_categorical_accuracy: 0.7919
+Epoch 17: val_sparse_categorical_accuracy improved from 0.81842 to 0.81967, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 86s 115ms/step - loss: 0.5826 - sparse_categorical_accuracy: 0.7919 - val_loss: 0.4988 - val_sparse_categorical_accuracy: 0.8197 - learning_rate: 1.0000e-05
+Epoch 18/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 96ms/step - loss: 0.5752 - sparse_categorical_accuracy: 0.7977
+Epoch 18: val_sparse_categorical_accuracy improved from 0.81967 to 0.82208, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 80s 106ms/step - loss: 0.5752 - sparse_categorical_accuracy: 0.7977 - val_loss: 0.4889 - val_sparse_categorical_accuracy: 0.8221 - learning_rate: 1.0000e-05
+Epoch 19/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 93ms/step - loss: 0.5528 - sparse_categorical_accuracy: 0.8016
+Epoch 19: val_sparse_categorical_accuracy improved from 0.82208 to 0.82233, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 78s 104ms/step - loss: 0.5528 - sparse_categorical_accuracy: 0.8016 - val_loss: 0.4844 - val_sparse_categorical_accuracy: 0.8223 - learning_rate: 1.0000e-05
+Epoch 20/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 93ms/step - loss: 0.5493 - sparse_categorical_accuracy: 0.8043
+Epoch 20: val_sparse_categorical_accuracy improved from 0.82233 to 0.82417, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 78s 103ms/step - loss: 0.5493 - sparse_categorical_accuracy: 0.8043 - val_loss: 0.4758 - val_sparse_categorical_accuracy: 0.8242 - learning_rate: 1.0000e-05
+Epoch 21/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 94ms/step - loss: 0.5483 - sparse_categorical_accuracy: 0.8027
+Epoch 21: val_sparse_categorical_accuracy improved from 0.82417 to 0.82508, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 79s 105ms/step - loss: 0.5483 - sparse_categorical_accuracy: 0.8027 - val_loss: 0.4737 - val_sparse_categorical_accuracy: 0.8251 - learning_rate: 1.0000e-05
+Epoch 22/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 101ms/step - loss: 0.5496 - sparse_categorical_accuracy: 0.8040
+Epoch 22: val_sparse_categorical_accuracy improved from 0.82508 to 0.82642, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 87s 116ms/step - loss: 0.5496 - sparse_categorical_accuracy: 0.8040 - val_loss: 0.4706 - val_sparse_categorical_accuracy: 0.8264 - learning_rate: 1.0000e-05
+Epoch 23/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 114ms/step - loss: 0.5436 - sparse_categorical_accuracy: 0.8036
+Epoch 23: val_sparse_categorical_accuracy improved from 0.82642 to 0.82692, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 96s 128ms/step - loss: 0.5436 - sparse_categorical_accuracy: 0.8036 - val_loss: 0.4681 - val_sparse_categorical_accuracy: 0.8269 - learning_rate: 1.0000e-05
+Epoch 24/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 115ms/step - loss: 0.5343 - sparse_categorical_accuracy: 0.8077
+Epoch 24: val_sparse_categorical_accuracy improved from 0.82692 to 0.83000, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 98s 131ms/step - loss: 0.5343 - sparse_categorical_accuracy: 0.8077 - val_loss: 0.4606 - val_sparse_categorical_accuracy: 0.8300 - learning_rate: 1.0000e-05
+Epoch 25/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 116ms/step - loss: 0.5277 - sparse_categorical_accuracy: 0.8102
+Epoch 25: val_sparse_categorical_accuracy did not improve from 0.83000
+750/750 ━━━━━━━━━━━━━━━━━━━━ 96s 128ms/step - loss: 0.5277 - sparse_categorical_accuracy: 0.8102 - val_loss: 0.4578 - val_sparse_categorical_accuracy: 0.8295 - learning_rate: 1.0000e-05
+Epoch 26/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 100ms/step - loss: 0.5148 - sparse_categorical_accuracy: 0.8149
+Epoch 26: val_sparse_categorical_accuracy improved from 0.83000 to 0.83075, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 84s 113ms/step - loss: 0.5148 - sparse_categorical_accuracy: 0.8149 - val_loss: 0.4541 - val_sparse_categorical_accuracy: 0.8307 - learning_rate: 1.0000e-05
+Epoch 27/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 111ms/step - loss: 0.5229 - sparse_categorical_accuracy: 0.8087
+Epoch 27: val_sparse_categorical_accuracy improved from 0.83075 to 0.83325, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 93s 124ms/step - loss: 0.5229 - sparse_categorical_accuracy: 0.8087 - val_loss: 0.4521 - val_sparse_categorical_accuracy: 0.8332 - learning_rate: 1.0000e-05
+Epoch 28/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 110ms/step - loss: 0.5045 - sparse_categorical_accuracy: 0.8181
+Epoch 28: val_sparse_categorical_accuracy improved from 0.83325 to 0.83633, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 92s 123ms/step - loss: 0.5045 - sparse_categorical_accuracy: 0.8181 - val_loss: 0.4431 - val_sparse_categorical_accuracy: 0.8363 - learning_rate: 1.0000e-05
+Epoch 29/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 111ms/step - loss: 0.5113 - sparse_categorical_accuracy: 0.8147
+Epoch 29: val_sparse_categorical_accuracy improved from 0.83633 to 0.83750, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 93s 125ms/step - loss: 0.5113 - sparse_categorical_accuracy: 0.8147 - val_loss: 0.4426 - val_sparse_categorical_accuracy: 0.8375 - learning_rate: 1.0000e-05
+Epoch 30/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 113ms/step - loss: 0.5072 - sparse_categorical_accuracy: 0.8151
+Epoch 30: val_sparse_categorical_accuracy improved from 0.83750 to 0.83917, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 95s 127ms/step - loss: 0.5072 - sparse_categorical_accuracy: 0.8151 - val_loss: 0.4338 - val_sparse_categorical_accuracy: 0.8392 - learning_rate: 1.0000e-05
+Epoch 31/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 110ms/step - loss: 0.5046 - sparse_categorical_accuracy: 0.8177
+Epoch 31: val_sparse_categorical_accuracy improved from 0.83917 to 0.84008, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 92s 123ms/step - loss: 0.5046 - sparse_categorical_accuracy: 0.8177 - val_loss: 0.4322 - val_sparse_categorical_accuracy: 0.8401 - learning_rate: 1.0000e-05
+Epoch 32/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 110ms/step - loss: 0.5031 - sparse_categorical_accuracy: 0.8199
+Epoch 32: val_sparse_categorical_accuracy improved from 0.84008 to 0.84117, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 92s 123ms/step - loss: 0.5031 - sparse_categorical_accuracy: 0.8199 - val_loss: 0.4334 - val_sparse_categorical_accuracy: 0.8412 - learning_rate: 1.0000e-05
+Epoch 33/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 113ms/step - loss: 0.4904 - sparse_categorical_accuracy: 0.8218
+Epoch 33: val_sparse_categorical_accuracy did not improve from 0.84117
+750/750 ━━━━━━━━━━━━━━━━━━━━ 96s 128ms/step - loss: 0.4904 - sparse_categorical_accuracy: 0.8218 - val_loss: 0.4315 - val_sparse_categorical_accuracy: 0.8389 - learning_rate: 1.0000e-05
+Epoch 34/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 111ms/step - loss: 0.4867 - sparse_categorical_accuracy: 0.8236
+Epoch 34: val_sparse_categorical_accuracy did not improve from 0.84117
+750/750 ━━━━━━━━━━━━━━━━━━━━ 92s 122ms/step - loss: 0.4868 - sparse_categorical_accuracy: 0.8236 - val_loss: 0.4278 - val_sparse_categorical_accuracy: 0.8407 - learning_rate: 1.0000e-05
+Epoch 35/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 100ms/step - loss: 0.4836 - sparse_categorical_accuracy: 0.8248
+Epoch 35: val_sparse_categorical_accuracy improved from 0.84117 to 0.84175, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 83s 111ms/step - loss: 0.4836 - sparse_categorical_accuracy: 0.8248 - val_loss: 0.4206 - val_sparse_categorical_accuracy: 0.8418 - learning_rate: 1.0000e-05
+Epoch 36/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 95ms/step - loss: 0.4897 - sparse_categorical_accuracy: 0.8218
+Epoch 36: val_sparse_categorical_accuracy improved from 0.84175 to 0.84183, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 80s 106ms/step - loss: 0.4897 - sparse_categorical_accuracy: 0.8218 - val_loss: 0.4246 - val_sparse_categorical_accuracy: 0.8418 - learning_rate: 1.0000e-05
+Epoch 37/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 101ms/step - loss: 0.4779 - sparse_categorical_accuracy: 0.8284
+Epoch 37: val_sparse_categorical_accuracy improved from 0.84183 to 0.84525, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 85s 113ms/step - loss: 0.4779 - sparse_categorical_accuracy: 0.8284 - val_loss: 0.4216 - val_sparse_categorical_accuracy: 0.8453 - learning_rate: 1.0000e-05
+Epoch 38/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 104ms/step - loss: 0.4863 - sparse_categorical_accuracy: 0.8214
+Epoch 38: val_sparse_categorical_accuracy improved from 0.84525 to 0.84567, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 87s 116ms/step - loss: 0.4863 - sparse_categorical_accuracy: 0.8214 - val_loss: 0.4185 - val_sparse_categorical_accuracy: 0.8457 - learning_rate: 1.0000e-05
+Epoch 39/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 106ms/step - loss: 0.4691 - sparse_categorical_accuracy: 0.8299
+Epoch 39: val_sparse_categorical_accuracy did not improve from 0.84567
+750/750 ━━━━━━━━━━━━━━━━━━━━ 89s 119ms/step - loss: 0.4691 - sparse_categorical_accuracy: 0.8299 - val_loss: 0.4155 - val_sparse_categorical_accuracy: 0.8453 - learning_rate: 1.0000e-05
+Epoch 40/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 107ms/step - loss: 0.4755 - sparse_categorical_accuracy: 0.8295
+Epoch 40: val_sparse_categorical_accuracy improved from 0.84567 to 0.84817, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 90s 120ms/step - loss: 0.4755 - sparse_categorical_accuracy: 0.8295 - val_loss: 0.4133 - val_sparse_categorical_accuracy: 0.8482 - learning_rate: 1.0000e-05
+Epoch 41/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 110ms/step - loss: 0.4725 - sparse_categorical_accuracy: 0.8287
+Epoch 41: val_sparse_categorical_accuracy improved from 0.84817 to 0.84833, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 92s 123ms/step - loss: 0.4725 - sparse_categorical_accuracy: 0.8287 - val_loss: 0.4158 - val_sparse_categorical_accuracy: 0.8483 - learning_rate: 1.0000e-05
+Epoch 42/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 109ms/step - loss: 0.4580 - sparse_categorical_accuracy: 0.8323
+Epoch 42: val_sparse_categorical_accuracy improved from 0.84833 to 0.84958, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 91s 121ms/step - loss: 0.4580 - sparse_categorical_accuracy: 0.8323 - val_loss: 0.4103 - val_sparse_categorical_accuracy: 0.8496 - learning_rate: 1.0000e-05
+Epoch 43/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 105ms/step - loss: 0.4741 - sparse_categorical_accuracy: 0.8276
+Epoch 43: val_sparse_categorical_accuracy improved from 0.84958 to 0.84983, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 88s 118ms/step - loss: 0.4741 - sparse_categorical_accuracy: 0.8276 - val_loss: 0.4080 - val_sparse_categorical_accuracy: 0.8498 - learning_rate: 1.0000e-05
+Epoch 44/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 106ms/step - loss: 0.4573 - sparse_categorical_accuracy: 0.8334
+Epoch 44: val_sparse_categorical_accuracy did not improve from 0.84983
+750/750 ━━━━━━━━━━━━━━━━━━━━ 88s 118ms/step - loss: 0.4573 - sparse_categorical_accuracy: 0.8334 - val_loss: 0.4095 - val_sparse_categorical_accuracy: 0.8497 - learning_rate: 1.0000e-05
+Epoch 45/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 112ms/step - loss: 0.4585 - sparse_categorical_accuracy: 0.8312
+Epoch 45: val_sparse_categorical_accuracy improved from 0.84983 to 0.85108, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 94s 126ms/step - loss: 0.4585 - sparse_categorical_accuracy: 0.8312 - val_loss: 0.4080 - val_sparse_categorical_accuracy: 0.8511 - learning_rate: 1.0000e-05
+Epoch 46/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 106ms/step - loss: 0.4556 - sparse_categorical_accuracy: 0.8351
+Epoch 46: val_sparse_categorical_accuracy did not improve from 0.85108
+
+Epoch 46: ReduceLROnPlateau reducing learning rate to 1.9999999494757505e-06.
+750/750 ━━━━━━━━━━━━━━━━━━━━ 89s 118ms/step - loss: 0.4556 - sparse_categorical_accuracy: 0.8351 - val_loss: 0.4124 - val_sparse_categorical_accuracy: 0.8477 - learning_rate: 1.0000e-05
+Epoch 47/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 106ms/step - loss: 0.4699 - sparse_categorical_accuracy: 0.8293
+Epoch 47: val_sparse_categorical_accuracy did not improve from 0.85108
+750/750 ━━━━━━━━━━━━━━━━━━━━ 88s 117ms/step - loss: 0.4699 - sparse_categorical_accuracy: 0.8293 - val_loss: 0.4049 - val_sparse_categorical_accuracy: 0.8511 - learning_rate: 2.0000e-06
+Epoch 48/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 104ms/step - loss: 0.4533 - sparse_categorical_accuracy: 0.8348
+Epoch 48: val_sparse_categorical_accuracy improved from 0.85108 to 0.85225, saving model to ./models/retrain_mc_phase2_best.keras
+750/750 ━━━━━━━━━━━━━━━━━━━━ 88s 118ms/step - loss: 0.4533 - sparse_categorical_accuracy: 0.8348 - val_loss: 0.4035 - val_sparse_categorical_accuracy: 0.8522 - learning_rate: 2.0000e-06
+Epoch 49/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 111ms/step - loss: 0.4488 - sparse_categorical_accuracy: 0.8377
+Epoch 49: val_sparse_categorical_accuracy did not improve from 0.85225
+750/750 ━━━━━━━━━━━━━━━━━━━━ 93s 124ms/step - loss: 0.4488 - sparse_categorical_accuracy: 0.8377 - val_loss: 0.4019 - val_sparse_categorical_accuracy: 0.8522 - learning_rate: 2.0000e-06
+Epoch 50/50
+750/750 ━━━━━━━━━━━━━━━━━━━━ 0s 110ms/step - loss: 0.4592 - sparse_categorical_accuracy: 0.8333
+Epoch 50: val_sparse_categorical_accuracy did not improve from 0.85225
+750/750 ━━━━━━━━━━━━━━━━━━━━ 93s 123ms/step - loss: 0.4592 - sparse_categorical_accuracy: 0.8333 - val_loss: 0.4000 - val_sparse_categorical_accuracy: 0.8520 - learning_rate: 2.0000e-06
+2026-06-23 18:53:44,493 - INFO - Phase 2 complete. Best weights loaded.
+2026-06-23 18:53:44,494 - INFO - Total retrain time: 1h 22m 17.06s
+2026-06-23 18:53:44,494 - INFO - === Evaluating Retrained Multi-Class Fine-Tune Model ===
+313/313 - 10s - 32ms/step - loss: 0.4127 - sparse_categorical_accuracy: 0.8509
+2026-06-23 18:53:54,831 - INFO - Test accuracy: 0.8509
+313/313 ━━━━━━━━━━━━━━━━━━━━ 10s 27ms/step
+2026-06-23 18:54:05,400 - INFO - Classification Report:
+              precision    recall  f1-score   support
+
+ T-shirt/top       0.78      0.83      0.81      1000
+     Trouser       0.99      0.95      0.97      1000
+    Pullover       0.82      0.77      0.79      1000
+       Dress       0.85      0.81      0.83      1000
+        Coat       0.76      0.73      0.75      1000
+      Sandal       0.95      0.94      0.94      1000
+       Shirt       0.59      0.67      0.63      1000
+     Sneaker       0.89      0.95      0.92      1000
+         Bag       0.96      0.97      0.96      1000
+  Ankle boot       0.98      0.90      0.93      1000
+
+    accuracy                           0.85     10000
+   macro avg       0.86      0.85      0.85     10000
+weighted avg       0.86      0.85      0.85     10000
+
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 59ms/step
+2026-06-23 18:54:07,129 - INFO - Complete model saved in Keras format at: ./models/finetune_mobilenetv2_multiclass_v2_20260623_185406.keras
+2026-06-23 18:54:07,468 - INFO - Model weights saved at: ./models/finetune_mobilenetv2_multiclass_v2_20260623_185406.weights.h5
+2026-06-23 18:54:07,889 - INFO - Latest model saved at: ./models/finetune_mobilenetv2_multiclass_v2_latest.keras
+2026-06-23 18:54:07,889 - INFO -
+Multi-class fine-tune retrain COMPLETE ✓

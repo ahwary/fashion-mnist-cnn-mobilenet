@@ -1,0 +1,96 @@
+============================================================
+TASK 2: CNN from Scratch — Binary Classification
+============================================================
+/usr/local/lib/python3.12/dist-packages/keras/src/layers/convolutional/base_conv.py:107: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(activity_regularizer=activity_regularizer, **kwargs)
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ conv2d (Conv2D)                 │ (None, 28, 28, 32)     │           320 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 28, 28, 32)     │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation (Activation)         │ (None, 28, 28, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 28, 28, 32)     │         9,248 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 28, 28, 32)     │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_1 (Activation)       │ (None, 28, 28, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 14, 14, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 14, 14, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 14, 14, 64)     │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 14, 14, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_2 (Activation)       │ (None, 14, 14, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_3 (Conv2D)               │ (None, 14, 14, 64)     │        36,928 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 14, 14, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_3 (Activation)       │ (None, 14, 14, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 7, 7, 64)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 7, 7, 64)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ flatten (Flatten)               │ (None, 3136)           │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 512)            │     1,606,144 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_4           │ (None, 512)            │         2,048 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_4 (Activation)       │ (None, 512)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_2 (Dropout)             │ (None, 512)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 1)              │           513 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 1,674,465 (6.39 MB)
+ Trainable params: 1,673,057 (6.38 MB)
+ Non-trainable params: 1,408 (5.50 KB)
+Epoch 1/40
+372/375 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - binary_accuracy: 0.9831 - loss: 0.0433
+Epoch 1: val_binary_accuracy improved from -inf to 0.99858, saving model to /content/models/fashion_mnist_binary_model_best.keras
+375/375 ━━━━━━━━━━━━━━━━━━━━ 18s 17ms/step - binary_accuracy: 0.9832 - loss: 0.0430 - val_binary_accuracy: 0.9986 - val_loss: 0.0043 - learning_rate: 0.0010
+Epoch 2/40
+375/375 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - binary_accuracy: 0.9984 - loss: 0.0049
+Epoch 2: val_binary_accuracy improved from 0.99858 to 0.99900, saving model to /content/models/fashion_mnist_binary_model_best.keras
+375/375 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - binary_accuracy: 0.9984 - loss: 0.0049 - val_binary_accuracy: 0.9990 - val_loss: 0.0023 - learning_rate: 0.0010
+Epoch 3/40
+370/375 ━━━━━━━━━━━━━━━━━━━━ 0s 11ms/step - binary_accuracy: 0.9994 - loss: 0.0019
+Epoch 3: val_binary_accuracy improved from 0.99900 to 0.99950, saving model to /content/models/fashion_mnist_binary_model_best.keras
+375/375 ━━━━━━━━━━━━━━━━━━━━ 5s 13ms/step - binary_accuracy: 0.9994 - loss: 0.0019 - val_binary_accuracy: 0.9995 - val_loss: 0.0018 - learning_rate: 0.0010
+Epoch 4/40
+375/375 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - binary_accuracy: 0.9992 - loss: 0.0021
+Epoch 4: val_binary_accuracy did not improve from 0.99950
+375/375 ━━━━━━━━━━━━━━━━━━━━ 4s 11ms/step - binary_accuracy: 0.9992 - loss: 0.0021 - val_binary_accuracy: 0.9991 - val_loss: 0.0036 - learning_rate: 0.0010
+Epoch 5/40
+375/375 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - binary_accuracy: 0.9996 - loss: 0.0013
+Epoch 5: val_binary_accuracy did not improve from 0.99950
+375/375 ━━━━━━━━━━━━━━━━━━━━ 4s 11ms/step - binary_accuracy: 0.9996 - loss: 0.0013 - val_binary_accuracy: 0.9992 - val_loss: 0.0029 - learning_rate: 0.0010
+Epoch 6/40
+374/375 ━━━━━━━━━━━━━━━━━━━━ 0s 11ms/step - binary_accuracy: 0.9995 - loss: 0.0014
+Epoch 6: val_binary_accuracy did not improve from 0.99950
+375/375 ━━━━━━━━━━━━━━━━━━━━ 5s 12ms/step - binary_accuracy: 0.9995 - loss: 0.0014 - val_binary_accuracy: 0.9995 - val_loss: 0.0016 - learning_rate: 0.0010
+Epoch 7/40
+373/375 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - binary_accuracy: 0.9996 - loss: 0.0014
+Epoch 7: val_binary_accuracy did not improve from 0.99950
+375/375 ━━━━━━━━━━━━━━━━━━━━ 4s 11ms/step - binary_accuracy: 0.9996 - loss: 0.0014 - val_binary_accuracy: 0.9994 - val_loss: 0.0024 - learning_rate: 0.0010
+Epoch 8/40
+372/375 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - binary_accuracy: 0.9996 - loss: 0.0012
+Epoch 8: val_binary_accuracy did not improve from 0.99950
+375/375 ━━━━━━━━━━━━━━━━━━━━ 4s 11ms/step - binary_accuracy: 0.9996 - loss: 0.0012 - val_binary_accuracy: 0.9992 - val_loss: 0.0022 - learning_rate: 0.0010
+Epoch 8: early stopping
+313/313 - 2s - 8ms/step - binary_accuracy: 0.9993 - loss: 0.0023
+313/313 ━━━━━━━━━━━━━━━━━━━━ 3s 5ms/step
